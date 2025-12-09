@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W3. RETHINK WEB3</title>
+    <style>
+        /* CSS Reset & 變數 */
+        :root {
+            --bg-color: #E6E4DC;
+            --text-black: #1a1a1a;
+            --text-grey: #999999;
+            --accent-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #a18cd1 100%);
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: var(--font-main);
+            color: var(--text-black);
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        /* Header 區域佈局 */
+        header {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(0,0,0,0.05); /* 隱約的分隔線 */
+            margin-bottom: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .brand {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .mission-statement {
+            max-width: 400px;
+            line-height: 1.4;
+        }
+
+        .nav-container {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-bottom: 8px;
+        }
+
+        .nav-menu li a:hover {
+            opacity: 0.6;
+        }
+
+        .year {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .launch-link {
+            text-decoration: underline;
+            font-weight: bold;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        /* 中間的小連結 */
+        .sub-nav {
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .arrow {
+            display: inline-block;
+            transform: rotate(45deg);
+        }
+
+        /* Hero 主視覺區域 */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: end;
+            min-height: 50vh;
+        }
+
+        /* 模擬左側的抽象圖形 (使用 CSS 漸層) */
+        .visual-container {
+            width: 100%;
+            height: 400px;
+            background: #dcdcdc; /* 預設灰色 */
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .abstract-blob {
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 30% 30%, #ff8a80, #7c4dff, #000);
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            filter: blur(40px);
+            transition: transform 0.1s ease-out; /* 用於 JS 動畫 */
+            mix-blend-mode: multiply;
+        }
+        
+        /* 為了更像圖片中的流體，疊加第二層 */
+        .abstract-blob::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 80%;
+            height: 80%;
+            background: linear-gradient(45deg, #ffcc80, #ef5350);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        /* 巨大的標題文字 */
+        .headline {
+            font-size: clamp(40px, 6vw, 100px); /* 響應式字體大小 */
+            line-height: 0.85;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: -2px;
+            word-spacing: 5px;
+        }
+
+        .headline span {
+            display: inline-block;
+        }
+
+        .text-grey {
+            color: var(--text-grey);
+            font-weight: 400; /* 灰色字體較細 */
+        }
+
+        .text-black {
+            color: var(--text-black);
+        }
+        
+        /* 調整特定單詞的佈局以匹配圖片 */
+        .line-1, .line-2, .line-3, .line-4 {
+            display: block;
+        }
+
+        /* 響應式設計 (Media Queries) */
+        @media (max-width: 900px) {
+            header {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .nav-container {
+                text-align: left;
+                align-items: flex-start;
+            }
+            
+            .year {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 10px;
+            }
+
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-container {
+                height: 300px;
+                order: 2; /* 手機版圖在下，或依需求調整 */
+            }
+            
+            .headline {
+                order: 1;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">W3.</div>
+        
+        <div class="mission-statement">
+            WE BUILD TOOLS FOR DEVELOPERS WHO TREAT THE BLOCKCHAIN AS EXECUTION, NOT SPECTACLE
+        </div>
+
+        <div class="nav-container">
+            <span class="year">(2023)</span>
+            <ul class="nav-menu">
+                <li><a href="#">Stack</a></li>
+                <li><a href="#">Triggers</a></li>
+                <li><a href="#">Knowledge</a></li>
+                <li><a href="#">Signals</a></li>
+                <li><a href="#">Docs</a></li>
+                <li><a href="#">Console</a></li>
+            </ul>
+            <a href="#" class="launch-link">Launch Tools</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="sub-nav">
+            <a href="#">Start engineering <span class="arrow">↘</span></a>
+        </div>
+
+        <section class="hero-section">
+            <div class="visual-container" id="visualArea">
+                <div class="abstract-blob" id="blob"></div>
+            </div>
+
+            <div class="headline">
+                <span class="line-1">
+                    <span class="text-grey">RETHINK</span> <span class="text-grey">WHAT</span>
+                </span>
+                <span class="line-2">
+                    <span class="text-black">WEB3</span> <span class="text-grey">CAN</span> <span class="text-grey">BE</span>
+                </span>
+                <span class="line-3">
+                    <span class="text-grey">WHEN</span> <span class="text-black">BITCOIN</span>
+                </span>
+                <span class="line-4">
+                    <span class="text-black">RUNS THE LOGIC.</span>
+                </span>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // JS 功能：簡單的視差效果
+        // 當滑鼠在圖片區域移動時，背景的抽象圖形會反向輕微移動
+        
+        const visualArea = document.getElementById('visualArea');
+        const blob = document.getElementById('blob');
+
+        visualArea.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = visualArea.getBoundingClientRect();
+            
+            // 計算滑鼠在容器內的相對位置 (-1 到 1 之間)
+            const x = ((e.clientX - left) / width) * 2 - 1;
+            const y = ((e.clientY - top) / height) * 2 - 1;
+
+            // 移動 blob (移動幅度設為 20px)
+            const moveX = x * -20;
+            const moveY = y * -20;
+
+            blob.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // 當滑鼠離開時重置位置
+        visualArea.addEventListener('mouseleave', () => {
+            blob.style.transform = 'translate(0px, 0px)';
+        });
+
+        console.log("Responsive Layout Loaded.");
+    </script>
+
+</body>
+</html>
